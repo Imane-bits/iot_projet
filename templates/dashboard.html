@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard IoT</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="logo">📊 Dashboard IoT</a>
+            <ul class="nav-links">
+                <li><a href="/index/">Valeurs</a></li>
+                <li><a href="/download_csv/">Export CSV</a></li>
+                <li><a href="/admin/">Admin</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()">
+                        🌙 Mode Sombre
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Live Measurements -->
+            <div class="live-section">
+                <div class="live-grid">
+                    <div class="live-card">
+                        <div class="live-icon">🌡️</div>
+                        <div class="live-value" id="current-temp">--</div>
+                        <div class="live-label">Température (°C)</div>
+                        <div class="live-time-info" id="last-update">Chargement...</div>
+                        <a href="/graph_temp/" class="btn-graph-small">📈 Voir Graphique</a>
+                    </div>
+
+                    <div class="live-card">
+                        <div class="live-icon">💧</div>
+                        <div class="live-value" id="current-hum">--</div>
+                        <div class="live-label">Humidité (%)</div>
+                        <div class="live-time-info" id="last-update-hum">Chargement...</div>
+                        <a href="/graph_hum/" class="btn-graph-small">📈 Voir Graphique</a>
+                    </div>
+
+                    <!-- Manual Entry Card -->
+                    <div class="live-card manual-entry-card">
+                        <h3 class="live-label">Simulation</h3>
+                        <div class="manual-entry-form">
+                            <div class="input-group">
+                                <label for="manual-temp">Température (°C):</label>
+                                <input type="text" id="manual-temp" placeholder="Ex: 5.5">
+                            </div>
+                            <div class="input-group">
+                                <label for="manual-hum">Humidité (%):</label>
+                                <input type="text" id="manual-hum" placeholder="Ex: 65.0">
+                            </div>
+                            <button onclick="submitManualData()" class="btn-submit-manual">
+                                📤 Envoyer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Incidents -->
+            <div class="incident-section">
+                <h2 class="live-title">🚨 Gestion des Incidents</h2>
+
+                <div id="incident-status" class="incident-status-ok">
+                    ✅ Pas d'incidents
+                </div>
+
+                <div id="incident-details" class="incident-details-hidden">
+                    <div class="incident-counter-box">
+                        <p class="incident-counter-text">
+                            <strong>Compteur d'incidents:</strong>
+                            <span id="incident-compteur" class="incident-compteur-value">0</span> / 9
+                        </p>
+                        <p class="incident-date-info">
+                            <strong>Date de début:</strong>
+                            <span id="incident-date-debut">--</span>
+                        </p>
+                        <p class="incident-date-info">
+                            <strong>Température:</strong>
+                            <span id="incident-temperature">--</span>°C
+                        </p>
+                        <p class="incident-date-info">
+                            <strong>Humidité:</strong>
+                            <span id="incident-humidity">--</span>%
+                        </p>
+                    </div>
+                    <!-- Opération 1 -->
+                    <div id="op1-container" class="operation-container op1-hidden">
+                        <h3>🔧 Opération Corrective 1</h3>
+                        <div class="operation-content">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="op1-check">
+                                Opération effectuée
+                            </label>
+                            <div class="comment-section">
+                                <label for="op1-comment">Commentaire obligatoire:</label>
+                                <textarea id="op1-comment" rows="2" placeholder="Décrivez l'opération effectuée..."></textarea>
+                            </div>
+                            <button id="op1-btn" class="validate-btn" onclick="saveOperation(1)">
+                                ✓ Valider Opération 1
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Opération 2 -->
+                    <div id="op2-container" class="operation-container op2-hidden">
+                        <h3>🔧 Opération Corrective 2</h3>
+                        <div class="operation-content">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="op2-check">
+                                Opération effectuée
+                            </label>
+                            <div class="comment-section">
+                                <label for="op2-comment">Commentaire obligatoire:</label>
+                                <textarea id="op2-comment" rows="2" placeholder="Décrivez l'opération effectuée..."></textarea>
+                            </div>
+                            <button id="op2-btn" class="validate-btn" onclick="saveOperation(2)">
+                                ✓ Valider Opération 2
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Opération 3 -->
+                    <div id="op3-container" class="operation-container op3-hidden">
+                        <h3>🔧 Opération Corrective 3</h3>
+                        <div class="operation-content">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="op3-check">
+                                Opération effectuée
+                            </label>
+                            <div class="comment-section">
+                                <label for="op3-comment">Commentaire obligatoire:</label>
+                                <textarea id="op3-comment" rows="2" placeholder="Décrivez l'opération effectuée..."></textarea>
+                            </div>
+                            <button id="op3-btn" class="validate-btn" onclick="saveOperation(3)">
+                                ✓ Valider Opération 3
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <a href="/archive-incidents/" class="btn-archive">
+                        📂 Voir Archive des Incidents
+                    </a>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="total-records">0</div>
+                    <div class="stat-label">Total Enregistrements</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🌡️</div>
+                    <div class="stat-value" id="avg-temp">--</div>
+                    <div class="stat-label">Température Moyenne</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-value" id="avg-hum">--</div>
+                    <div class="stat-label">Humidité Moyenne</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-value status-online" id="status">● En ligne</div>
+                    <div class="stat-label">État du Système</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <a href="/myChart/" class="btn-secondary">📈 Voir Graphiques</a>
+                <a href="/api/" class="btn-secondary" target="_blank">🔗 API Complète</a>
+                <a href="/download_csv/" class="btn-secondary">💾 Télécharger CSV</a>
+                <a href="/admin/" class="btn-secondary" target="_blank">⚙️ Administration</a>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p style="color: #888;">Système de monitoring DHT11 en ligne</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

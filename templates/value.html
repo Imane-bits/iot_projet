@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valeurs DHT11</title>
+    <link rel="stylesheet" href="/static/css/value.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Monitoring DHT11</h1>
+
+        <div class="card">
+            <div class="value-display">
+                <span class="label">🌡️ Température:</span>
+                <span class="value">{{ valeurs.temp }}°C</span>
+            </div>
+
+            <div class="value-display">
+                <span class="label">💧 Humidité:</span>
+                <span class="value">{{ valeurs.hum }}%</span>
+            </div>
+
+            <div class="time">
+                Dernière mise à jour: {{ valeurs.date }}
+            </div>
+        </div>
+
+        <a href="/" class="btn">← Retour au Dashboard</a>
+        <a href="/myChart/" class="btn">📈 Voir les graphiques</a>
+        <a href="/download_csv/" class="btn">💾 Télécharger CSV</a>
+    </div>
+
+    <script src="/static/js/value.js"></script>
+</body>
+</html>
